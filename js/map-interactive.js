@@ -268,7 +268,7 @@ if (loginButton && window.location.hostname === "app.gesat-dev.com") {
 
     loginButton.addEventListener("click", function () {
         window.open(
-            "https://api.gesat-dev.com/api/test/",
+            "https://api.gesat-dev.com/login-complete/",
             "_blank",
             "noopener,noreferrer"
         );
