@@ -1390,8 +1390,9 @@ function setupPanelEvents(map) {
         
         console.log("[STAC Preview GET URL]", finalStacSearchUrl);
         
-        const stacResponse = await fetch("http://localhost:8001/api/stac/search/", {
+        const stacResponse = await fetch(`${API_BASE_URL}/api/stac/search/`, {
           method: "POST",
+          credentials: "include",
           headers: {
             "Content-Type": "application/json",
             "Accept": "application/json"
@@ -1493,8 +1494,9 @@ function setupPanelEvents(map) {
         };
         
         console.log("[Mosaic Create Request]", mosaicCreateBody);
-        const mosaicResponse = await fetch("http://localhost:8001/api/mosaic/create/", {
+        const mosaicResponse = await fetch(`${API_BASE_URL}/api/mosaic/create/`, {
           method: "POST",
+          credentials: "include",
           headers: {
             "Content-Type": "application/json"
           },
@@ -1941,12 +1943,10 @@ function setupPanelEvents(map) {
         console.log("[GeoTIFF Export Request]", exportBody);
 
         const response = await fetch(
-          (
-            "http://localhost:8001/"
-            + "api/mosaic/export/geotiff/"
-          ),
+          `${API_BASE_URL}/api/mosaic/export/geotiff/`,
           {
             method: "POST",
+            credentials: "include",
             headers: {
               "Content-Type":
                 "application/json",
