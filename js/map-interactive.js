@@ -78,7 +78,20 @@ window.selectedMunicipios = [];
     <!-- 2026/9/22 added: Section on Satellite imagries throug STAC + TiTiler:【新規追加】衛星画像取得（STAC + TiTiler）セクション -->
     <!-- ================================================== -->
     <div style="border-top: 1px solid #ddd; margin-top: 10px; padding-top: 10px;">
-      <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #333;">Satellite Imagery Fetcher</div>
+      <!-- <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #333;">Satellite Imagery Fetcher</div> -->
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px;">
+        <span style="font-weight: bold; font-size: 11px; color: #333;">
+            Satellite Imagery Fetcher
+        </span>
+
+        <button
+            type="button"
+            id="gesat-login-button"
+            style="display: none; flex-shrink: 0; background: #176B87; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 10px;"
+        >
+            Iniciar sesión
+        </button>
+      </div>
             
       <!-- Select satellite platform: 衛星（プラットフォーム）の種類選択 -->
       <div style="margin-bottom: 6px;">
@@ -245,6 +258,23 @@ window.selectedMunicipios = [];
     </div>         
   </div>
 `;
+
+
+// GESAT external verification login
+const loginButton = container.querySelector("#gesat-login-button");
+
+if (loginButton && window.location.hostname === "app.gesat-dev.com") {
+    loginButton.style.display = "inline-block";
+
+    loginButton.addEventListener("click", function () {
+        window.open(
+            "https://api.gesat-dev.com/api/test/",
+            "_blank",
+            "noopener,noreferrer"
+        );
+    });
+}
+
 
 // The process of setting up events for elements within the panel (this must be performed immediately after the HTML is generated).
 // パネル内の要素に対してイベントを設定する処理（HTML生成の直後に行う必要があります）
